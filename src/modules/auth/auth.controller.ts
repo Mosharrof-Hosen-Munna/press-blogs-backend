@@ -1,57 +1,51 @@
-import httpStatus from 'http-status';
-import { prisma } from "../../lib/prisma";
-import bcrypt from "bcryptjs";
-import config from "../../config";
-import type { Request, Response } from "express";
+import httpStatus from "http-status";
 
-const registerUser = async(req:Request, res:Response) => {
-    const {name, email, password } = req.body;
-    
-    const isUserExists = await prisma.user.findUnique({
-        where:{
-            email: email
-        }
-    })
-    if(isUserExists){
-        throw new Error("User already exists!");
-    }
+import type { NextFunction, Request, Response } from "express";
+import { authService } from "./auth.service";
+import { catchAsync } from "../../utils/catchAsync";
+import { sendResponse } from "../../utils/sendResponse";
 
-    const hashedPassword = await bcrypt.hash(password, Number(config.bycript_salt_rounds));
 
-    const createdUser = await prisma.user.create({
-        data:{
-            name,
-            email,
-            password: hashedPassword
-        }
-    });
 
-    await prisma.profile.create({
-        data:{
-            userId: createdUser.id,
-            bio: "",
-            profilePhoto: ""
-        }
-    });
+// const registerUser = async (req: Request, res: Response) => {
+//   try {
+//     const payload = req.body;
+//     const user = await authService.registerUserIntoDB(payload);
+//     res.status(httpStatus.CREATED).json({
+//       success: true,
+//       statusCode: httpStatus.CREATED,
+//       message: "User registered successfully!",
+//       data: user,
+//     });
+//   } catch (error: any) {
+//     res.status(httpStatus.BAD_REQUEST).json({
+//       success: false,
+//       statusCode: httpStatus.BAD_REQUEST,
+//       message: "User registration failed!",
+//       error: (error as Error).message,
+//     });
+//   }
+// };
 
-    const user = await prisma.user.findUnique({
-        where:{
-            id:createdUser.id,
-            email: createdUser.email || email
-        },
-        include:{
-            profile:true
-        }
-    })
 
-    res.status(httpStatus.CREATED).json({
-        success: true,
-        statusCode: httpStatus.CREATED,
-        message: "User registered successfully!",
-        data: user
-    });
-}
+
+const registerUser = catchAsync(async (req: Request, res: Response,next: NextFunction) => {
+  const payload = req.body;
+  const user = await authService.registerUserIntoDB(payload);
+  // res.status(httpStatus.CREATED).json({
+  //   success: true,
+  //   statusCode: httpStatus.CREATED,
+  //   message: "User registered successfully!",
+  //   data: user,
+  // });
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.CREATED,
+    message: "User registered successfully!",
+    data: {user},
+  });
+});
 
 export const authControllers = {
-    registerUser
-}
+  registerUser,
+};

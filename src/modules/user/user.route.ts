@@ -6,19 +6,9 @@ import { authMiddleware } from '../../middleware/authMiddleware';
 
 const router = Router();
 
-declare global{
-    namespace Express {
-        interface Request {
-            user?:{
-                email:string,
-                name:string,
-                id:string,
-                role:string
-            }
-        }
-    }
-}
 
 router.get("/me", authMiddleware.auth(Role.ADMIN,Role.USER,Role.AUTHOR), userController.getUser);
+
+router.put('/my-profile',authMiddleware.auth(Role.ADMIN,Role.USER,Role.AUTHOR),userController.updateProfile)
 
 export const userRoutes = router;

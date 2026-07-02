@@ -7,6 +7,21 @@ import type { JwtPayload } from 'jsonwebtoken';
 import type { Role } from '../../generated/prisma/enums';
 import { prisma } from '../lib/prisma';
 
+
+declare global{
+    namespace Express {
+        interface Request {
+            user?:{
+                email:string,
+                name:string,
+                id:string,
+                role:string
+            }
+        }
+    }
+}
+
+
 const auth = (...requiredRole:Role[])=>{
     return catchAsync( async(req:Request,res:Response,next:NextFunction)=>{ 
 

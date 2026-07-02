@@ -1,4 +1,4 @@
-import jwt from "jsonwebtoken";
+import jwt, { type JwtPayload } from "jsonwebtoken";
 import type { NextFunction, Request, Response } from "express";
 import { catchAsync } from "../../utils/catchAsync";
 import config from "../../config";
@@ -21,6 +21,21 @@ const getUser = catchAsync(
     });
   },
 );
+
+const updateProfile = catchAsync( async (req: Request, res: Response, next: NextFunction) =>{
+    const {id } = req.user as JwtPayload
+    const payload = req.body
+
+    const updatedProfile = await userService.updateProfileIntoDB(id,payload)
+
+    sendResponse(res, {
+        message: "Profile updated successfully",
+        statusCode: status.OK,
+        success: true,
+        data: updatedProfile
+    });
+})
 export const userController = {
   getUser,
+  updateProfile
 };

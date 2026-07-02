@@ -5,5 +5,6 @@ const router = Router();
 
 
 router.post("/register",authControllers.registerUser)
+router.post("/login",authControllers.loginUser)
 
-export const userRoutes = router;
+export const authRoutes = router;

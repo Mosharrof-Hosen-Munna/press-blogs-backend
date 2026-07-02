@@ -6,9 +6,9 @@ export default {
     port: process.env.PORT || 5000,
     database_url: process.env.DATABASE_URL ,
     app_url: process.env.APP_URL,
-    jwt_access_secret: process.env.JWT_ACCESS_SECRET ,
-    jwt_refresh_secret: process.env.JWT_REFRESH_SECRET ,
-    jwt_access_expiration: process.env.JWT_ACCESS_EXPIRES_IN,
-    jwt_refresh_expiration: process.env.JWT_REFRESH_EXPIRES_IN,
+    jwt_access_secret: process.env.JWT_ACCESS_SECRET! ,
+    jwt_refresh_secret: process.env.JWT_REFRESH_SECRET! ,
+    jwt_access_expiration: process.env.JWT_ACCESS_EXPIRES_IN!,
+    jwt_refresh_expiration: process.env.JWT_REFRESH_EXPIRES_IN!,
     bycript_salt_rounds: process.env.BCRYPT_SALT_ROUNDS
 }

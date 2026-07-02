@@ -5,7 +5,8 @@ import config from "./config";
 import cookieParser from "cookie-parser";
 import httpStatus from "http-status";
 import { prisma } from "./lib/prisma";
-import { userRoutes } from "./modules/auth/auth.route";
+import { authRoutes } from "./modules/auth/auth.route";
+import { userRoutes } from "./modules/user/user.route";
 
 const app:Application = express();
 
@@ -18,7 +19,8 @@ app.get("/", (req:Request, res:Response) => {
     res.send("Hello, World!");
 });
 
-app.use("/api/auth", userRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
 
 app.get("/api/user/:id", async(req:Request, res:Response) => {
     const {id} = req.params;

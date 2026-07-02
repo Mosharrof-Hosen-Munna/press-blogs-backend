@@ -9,16 +9,9 @@ import status from "http-status";
 
 const getUser = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
-    const { accessToken } = req.cookies;
+   
 
-    const verifiedUser = jwtUtils.verifyToken(
-      accessToken,
-      config.jwt_access_secret,
-    );
-
-    if (typeof verifiedUser === "string") throw new Error(verifiedUser);
-
-    const profile = await userService.getUserFromDB(verifiedUser.id);
+    const profile = await userService.getUserFromDB(req.user?.id as string);
 
     sendResponse(res, {
       message: "profile retrive succesful",

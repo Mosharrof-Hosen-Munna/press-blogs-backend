@@ -7,10 +7,16 @@ return token;
 
 const verifyToken = (token:string,secret:string)=>{
     try {
-        const user = jwt.verify(token,secret)
-        return user
+        const verifiedToken = jwt.verify(token,secret)
+        return {
+            success :true,
+            data:verifiedToken
+        }
     } catch (error:any) {
-        throw new Error(error.message)
+        return {
+            success:false,
+            error: error.message
+        }
     }
 }
 

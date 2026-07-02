@@ -12,7 +12,6 @@ const getUserFromDB = async(id: string) => {
             profile:true
         }
     })
-    console.log(user)
     return user
 }
 
